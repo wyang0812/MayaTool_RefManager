@@ -38,6 +38,7 @@ def delete_unknown_nodes():
 
     print(f"--- 清理完成，共刪除了 {count} 個未知節點 ---")
     print("現在請嘗試重新存檔。")
+    cmds.inViewMessage(amg=f'<hl>清理完成</hl> 共刪除了 {count} 個未知節點', pos='midCenter', fade=True)
 
 def run():
     delete_unknown_nodes()

@@ -1,8 +1,7 @@
 // ============================================================
-// MayaTool RefManager - 一鍵安裝多個 Shelf 按鈕 (修復換行語法)
+// MayaTool RefManager - 一鍵安裝多個 Shelf 按鈕 (統一命名版)
 // ============================================================
 
-// 1. 確保 Shelf 存在的共用函式
 global proc string rmEnsureShelf(string $shelfName) {
     global string $gShelfTopLevel;
     if (!`shelfLayout -exists $shelfName`) {
@@ -11,23 +10,21 @@ global proc string rmEnsureShelf(string $shelfName) {
     return $shelfName;
 }
 
-// 2. 製造按鈕的工廠函式 (修正 Python 換行邏輯)
 global proc rmCreateToolButton(string $shelf, string $scriptName, string $iconName, string $btnLabel, string $annotation) {
     
-    // 定義 Icon 路徑 (對應 icons 資料夾)
-    string $iconPath = `internalVar -userAppDir` + "scripts/MayaTool_RefManager/icons/" + $iconName;
+    // 路徑已更新為 Reference_manager
+    string $iconPath = `internalVar -userAppDir` + "scripts/Reference_manager/icons/" + $iconName;
     if (!`filetest -f $iconPath`) {
-        $iconPath = ""; // 如果找不到圖片就留空，避免報錯
+        $iconPath = ""; 
     }
 
-    // 將分號改為 \n 換行，並加上正確縮排，確保 Python 語法合法
+    // Python 呼叫路徑已更新為 Reference_manager
     string $pyCmd = "import sys\n";
-    $pyCmd += "import MayaTool_RefManager.tools." + $scriptName + " as mod\n";
+    $pyCmd += "import Reference_manager.tools." + $scriptName + " as mod\n";
     $pyCmd += "if sys.version_info[0] >= 3:\n    from importlib import reload\n";
     $pyCmd += "reload(mod)\n";
     $pyCmd += "mod.run()"; 
 
-    // 產生按鈕
     shelfButton
         -parent $shelf
         -sourceType "python"
@@ -40,18 +37,15 @@ global proc rmCreateToolButton(string $shelf, string $scriptName, string $iconNa
 }
 
 // ============================================================
-// 3. 開始執行安裝
+// 執行安裝
 // ============================================================
 
 string $TARGET_SHELF = "Custom";
 string $shelf = `rmEnsureShelf($TARGET_SHELF)`;
 
 rmCreateToolButton($shelf, "Batch_create_reference", "Batch_create_reference_logo.png", "B-Create", "Batch Create Reference Tool");
-
 rmCreateToolButton($shelf, "Batch_replace_reference", "Batch_replace_reference_logo.png", "B-Replace", "Batch Replace Reference Tool");
-
 rmCreateToolButton($shelf, "Delete_unknown_node", "Delete_unknown_node_logo.png", "DelUnkown", "Delete Unknown Nodes");
-
 rmCreateToolButton($shelf, "Remove_unload_reference", "Remove_unload_reference_logo.png", "RmUnload", "Remove Unloaded References");
 
 print ("\n[RefManager] 4 tools successfully installed to shelf: " + $TARGET_SHELF + "\n");

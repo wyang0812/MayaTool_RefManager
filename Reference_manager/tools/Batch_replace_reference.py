@@ -119,6 +119,8 @@ def build_ui():
     
     # Bottom Action Button
     cmds.button(label="Execute All Updates", height=50, backgroundColor=[0.8, 0.4, 0.1], command=apply_all_changes)
+    print(f"--- Batch update complete! {updated_count} files updated. ---")
+    cmds.confirmDialog(title="替換完成", message=f"成功替換了 {updated_count} 個參考檔案！", button=["OK"])
 
     cmds.showWindow(window)
 

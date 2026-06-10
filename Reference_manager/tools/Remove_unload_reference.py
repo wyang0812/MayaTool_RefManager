@@ -25,6 +25,7 @@ def remove_unloaded_references():
             print(f"無法移除 {ref}: {e}")
             
     print(f"--- 清理完成，共移除了 {removed_count} 個未載入的 Reference ---")
+    cmds.inViewMessage(amg=f'<hl>清理完成</hl> 共移除了 {removed_count} 個未載入的 Reference', pos='midCenter', fade=True)
 
 def run():
     remove_unloaded_references()
