@@ -1,0 +1,60 @@
+// ============================================================
+// MayaTool RefManager - 一鍵安裝多個 Shelf 按鈕 (模組化架構)
+// ============================================================
+
+// 1. 確保 Shelf 存在的共用函式
+global proc string rmEnsureShelf(string $shelfName) {
+    global string $gShelfTopLevel;
+    if (!`shelfLayout -exists $shelfName`) {
+        shelfLayout -parent $gShelfTopLevel $shelfName;
+    }
+    return $shelfName;
+}
+
+// 2. 製造按鈕的工廠函式 (核心邏輯)
+global proc rmCreateToolButton(string $shelf, string $scriptName, string $iconName, string $btnLabel, string $annotation) {
+    
+    // 定義 Icon 路徑 (對應 icons 資料夾)
+    string $iconPath = `internalVar -userAppDir` + "scripts/MayaTool_RefManager/icons/" + $iconName;
+    if (!`filetest -f $iconPath`) {
+        $iconPath = ""; // 如果找不到圖片就留空，避免報錯
+    }
+
+    // 定義 Python 執行指令 (相容 Maya 2020~2025 的 Python 2/3 reload 機制)
+    string $pyCmd = "import sys; ";
+    $pyCmd += "import MayaTool_RefManager.tools." + $scriptName + " as mod; ";
+    $pyCmd += "if sys.version_info[0] >= 3: from importlib import reload; ";
+    $pyCmd += "reload(mod); ";
+    $pyCmd += "mod.run()"; 
+
+    // 產生按鈕
+    shelfButton
+        -parent $shelf
+        -sourceType "python"
+        -command $pyCmd
+        -annotation $annotation
+        -label $btnLabel
+        -image $iconPath
+        -image1 $iconPath
+        -style "iconAndTextVertical";
+}
+
+// ============================================================
+// 3. 開始執行安裝
+// ============================================================
+
+// 設定要安裝到哪一個頁籤
+string $TARGET_SHELF = "Custom";
+string $shelf = `rmEnsureShelf($TARGET_SHELF)`;
+
+// 依序丟入四個工具的資料 (確保有使用正確的 Create Reference 邏輯)
+rmCreateToolButton($shelf, "Batch_create_reference", "Batch_create_reference_logo.png", "B-Create", "Batch Create Reference Tool");
+
+rmCreateToolButton($shelf, "Batch_replace_reference", "Batch_replace_reference_logo.png", "B-Replace", "Batch Replace Reference Tool");
+
+rmCreateToolButton($shelf, "Delete_unknown_node", "Delete_unknown_node_logo.png", "DelUnkown", "Delete Unknown Nodes");
+
+rmCreateToolButton($shelf, "Remove_unload_reference", "Remove_unload_reference_logo.png", "RmUnload", "Remove Unloaded References");
+
+// 在右下角顯示成功訊息
+print ("\n[RefManager] 4 tools successfully installed to shelf: " + $TARGET_SHELF + "\n");
