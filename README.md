@@ -1,5 +1,6 @@
 # Maya Reference Manager (參考檔案管理工具集)
 
+本工具使用Gemini協助製作
 這是一套專為 Maya 動畫與場景整理流程設計的 Python 工具包。
 透過自動化的批次操作與節點清理腳本，大幅減少手動整理場景的時間。工具集內建標準的「建立參考 (Create Reference)」邏輯，而不是傳統的直接匯入 (Import) 方式，藉此確保大型動畫專案中的場景整潔度與節點關聯性的完整。
 
@@ -36,3 +37,4 @@
 ### 4. Remove Unloaded References (移除未載入參考)
 * **圖示標籤**：`RmUnload`
 * **功能說明**：掃描場景，一鍵將所有狀態為「未載入 (Unloaded)」的殘留 Reference 節點徹底刪除，保持 Reference Editor 的乾淨。
+
