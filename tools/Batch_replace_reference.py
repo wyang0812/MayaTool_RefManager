@@ -123,4 +123,5 @@ def build_ui():
     cmds.showWindow(window)
 
 # Run UI
-build_ui()
+def run():
+    build_ui()

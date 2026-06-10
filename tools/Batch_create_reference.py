@@ -59,4 +59,5 @@ def execute_batch_reference(*args):
     cmds.confirmDialog(title="Done", message="Created Reference for {} files successfully!".format(success_count), button=["OK"])
 
 # 執行主程式
-Batch_create_reference_ui()
+def run():
+    Batch_create_reference_ui()

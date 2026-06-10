@@ -26,4 +26,5 @@ def remove_unloaded_references():
             
     print(f"--- 清理完成，共移除了 {removed_count} 個未載入的 Reference ---")
 
-remove_unloaded_references()
+def run():
+    remove_unloaded_references()
