@@ -9,6 +9,7 @@ def delete_unknown_nodes():
     
     if not unknown_nodes:
         print("恭喜！場景中沒有發現未知節點 (Unknown Nodes)。")
+        cmds.inViewMessage(amg='<hl>場景很乾淨</hl> 沒有發現未知節點', pos='midCenter', fade=True)
         return
 
     count = 0
